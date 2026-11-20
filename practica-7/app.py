@@ -16,21 +16,17 @@ clasificador_pipeline = pipeline(
 
 def clasificar(imagen):
     if imagen is None:
-        return "Por favor, sube o selecciona una imagen.", "0.00 s"
-    
+        return {}, "0.00 s"
+
     # Medir el tiempo de inferencia del modelo
     inicio = time.perf_counter()
     resultados = clasificador_pipeline(imagen, top_k=3)
     tiempo_total = time.perf_counter() - inicio
-    
-    # Formatear la salida con la etiqueta y su porcentaje
-    salida = []
-    for res in resultados:
-        etiqueta = res["label"]
-        porcentaje = res["score"] * 100
-        salida.append(f"{etiqueta}: {porcentaje:.2f}%")
-        
-    return "\n".join(salida), f"{tiempo_total:.2f} s"
+
+    # Devolver diccionario {etiqueta: probabilidad} para gr.Label
+    etiquetas = {res["label"]: float(res["score"]) for res in resultados}
+
+    return etiquetas, f"{tiempo_total:.2f} s"
 
 # Cargar automáticamente las imágenes desde la carpeta ejemplos/
 carpeta_ejemplos = Path("ejemplos")
@@ -50,7 +46,7 @@ interfaz = gr.Interface(
     fn=clasificar,
     inputs=gr.Image(type="pil", label="Sube una imagen"),
     outputs=[
-        gr.Textbox(label="Top 3 Predicciones"),
+        gr.Label(num_top_classes=3, label="Top 3 Predicciones"),
         gr.Textbox(label="Tiempo de inferencia")
     ],
     examples=ejemplos if ejemplos else None,
