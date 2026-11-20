@@ -1,3 +1,4 @@
+from pathlib import Path
 import gradio as gr
 import torch
 from transformers import pipeline
@@ -28,11 +29,25 @@ def clasificar(imagen):
         
     return "\n".join(salida)
 
+# Cargar automáticamente las imágenes desde la carpeta ejemplos/
+carpeta_ejemplos = Path("ejemplos")
+extensiones_validas = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
+ejemplos = (
+    [
+        [str(ruta)]
+        for ruta in sorted(carpeta_ejemplos.iterdir())
+        if ruta.is_file() and ruta.suffix.lower() in extensiones_validas
+    ]
+    if carpeta_ejemplos.exists() and carpeta_ejemplos.is_dir()
+    else []
+)
+
 # Configurar la interfaz de Gradio
 interfaz = gr.Interface(
     fn=clasificar,
     inputs=gr.Image(type="pil", label="Sube una imagen"),
     outputs=gr.Textbox(label="Top 3 Predicciones"),
+    examples=ejemplos if ejemplos else None,
     title="¿Qué hay en la foto?",
     description="Usa el modelo google/mobilenet_v2_1.0_224."
 )
