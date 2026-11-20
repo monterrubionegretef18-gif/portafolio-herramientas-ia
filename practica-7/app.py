@@ -33,10 +33,9 @@ interfaz = gr.Interface(
     fn=clasificar,
     inputs=gr.Image(type="pil", label="Sube una imagen"),
     outputs=gr.Textbox(label="Top 3 Predicciones"),
-    title="Clasificador de Imágenes (MobileNetV2)",
-    description="Sube una imagen para obtener las 3 etiquetas más probables usando google/mobilenet_v2_1.0_224."
+    title="¿Qué hay en la foto?",
+    description="Usa el modelo google/mobilenet_v2_1.0_224."
 )
 
 if __name__ == "__main__":
     interfaz.launch()
-    
