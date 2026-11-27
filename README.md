@@ -12,3 +12,5 @@ Estudio Ingeniería en IA y me interesa el **procesamiento de lenguaje natural**
 - [Repositorio del equipo](https://github.com/monterrubionegretef18-gif/portafolio-herramientas-ia.git)
 
 Cuenta de GitHub: @monterrubionegretef18-gif
+## Práctica 8: Tu app en internet
+- **App en Hugging Face Spaces:** https://huggingface.co/spaces/fernmon18/que-hay-en-la-foto
