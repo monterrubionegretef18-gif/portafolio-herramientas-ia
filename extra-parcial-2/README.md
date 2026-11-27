@@ -1,6 +1,6 @@
 # Actividad Extra Parcial II: Diez componentes de Gradio
 
-- **Video explicativo (2-4 min):** [Ver demostración de los 10 componentes](C:\Users\monte\portafolio-herramientas-ia\extra-parcial-2\captura.png.mp4)
+- **Video explicativo (2-4 min):** [Ver demostración de los 10 componentes](https://drive.google.com/file/d/1payYjTx_PlyeYA3BikQx7FE09DMlE1UX/view?usp=drive_link)
 
 ## Tabla de componentes
 
